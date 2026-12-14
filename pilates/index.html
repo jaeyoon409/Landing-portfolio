@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#FAF6F0" />
+<title>온결 필라테스 스튜디오 | 몸의 결을 따라, 천천히 단단해지는 시간</title>
+<meta name="description" content="정원 4인 소수 정예 필라테스. 1:1 프라이빗·2:1 듀엣·그룹 클래스. 체형 분석 후 개인별 큐잉으로 설계하는 온결 필라테스 스튜디오." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%237C8F73'/%3E%3Cpath d='M10 22c3-1 4-4 4-7s2-5 8-5' stroke='%23FAF6F0' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --ivory:#FAF6F0;
+    --ivory-deep:#F4ECE1;
+    --sand:#EFE4D4;
+    --beige:#E2D2BE;
+    --sage:#7C8F73;
+    --sage-deep:#5E7157;
+    --sage-soft:#DDE5D7;
+    --ink:#2B2A26;
+    --ink-soft:#4A4A43;
+    --muted:#7C776D;
+    --line:rgba(43,42,38,.10);
+    --white:#FFFDFA;
+    --radius:26px;
+    --shadow-sm:0 2px 10px rgba(72,62,48,.05);
+    --shadow:0 18px 50px -22px rgba(72,62,48,.28);
+    --shadow-lg:0 40px 90px -40px rgba(60,52,40,.35);
+    --max:1180px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:var(--font);background:var(--ivory);color:var(--ink);
+    line-height:1.7;letter-spacing:-.01em;font-weight:400;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  h1,h2,h3,h4,p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  ::selection{background:var(--sage-soft);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:8px}
+
+  /* ---------- layout ---------- */
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:22px}
+  section{position:relative}
+  main[id],section[id]{scroll-margin-top:86px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--sage-deep);margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.55}
+  .h2{font-size:clamp(27px,4.2vw,44px);line-height:1.28;font-weight:600;letter-spacing:-.035em}
+  .lead{color:var(--muted);font-size:clamp(15px,1.6vw,17px);line-height:1.8}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 26px;border-radius:999px;border:1px solid transparent;
+    font-size:15px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s,background .25s,color .25s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn--primary{background:var(--sage);color:#FFFDFA;box-shadow:0 14px 26px -14px rgba(94,113,87,.75)}
+  .btn--primary:hover{background:var(--sage-deep);box-shadow:0 18px 32px -14px rgba(94,113,87,.8)}
+  .btn--ghost{background:transparent;border-color:rgba(43,42,38,.18);color:var(--ink)}
+  .btn--ghost:hover{background:rgba(255,253,250,.7);border-color:rgba(43,42,38,.3)}
+  .btn--block{width:100%}
+  .btn__arrow{transition:transform .25s}
+  .btn:hover .btn__arrow{transform:translateX(3px)}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(250,246,240,.82);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s;
+  }
+  .nav.is-stuck{border-bottom-color:var(--line);box-shadow:0 6px 24px -20px rgba(43,42,38,.5)}
+  .nav__inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.03em;font-size:17px;white-space:nowrap}
+  .brand__mark{width:30px;height:30px;border-radius:10px;background:var(--sage);display:grid;place-items:center;flex:none}
+  .brand__mark svg{width:18px;height:18px}
+  .brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .nav__links{display:flex;align-items:center;gap:30px;font-size:14.5px;color:var(--ink-soft);font-weight:500}
+  .nav__links a{position:relative;padding:4px 0}
+  .nav__links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--sage);
+    transition:width .3s ease;
+  }
+  .nav__links a:hover::after{width:100%}
+  .nav__cta{padding:11px 20px;font-size:14px}
+  .nav__toggle{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(38px,6vw,74px) 0 clamp(64px,8vw,110px);overflow:hidden}
+  .hero__glow{
+    position:absolute;inset:-10% -10% auto -10%;height:70%;
+    background:
+      radial-gradient(46% 58% at 78% 22%,rgba(221,229,215,.85),transparent 70%),
+      radial-gradient(40% 52% at 12% 8%,rgba(239,228,212,.95),transparent 72%);
+    filter:blur(4px);pointer-events:none;z-index:0;
+  }
+  .hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .hero__badge{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;
+    background:rgba(255,253,250,.85);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:22px;
+  }
+  .hero__badge span.dot{width:6px;height:6px;border-radius:50%;background:var(--sage);flex:none;box-shadow:0 0 0 4px rgba(124,143,115,.18)}
+  .hero h1{
+    font-size:clamp(33px,5.4vw,60px);line-height:1.22;font-weight:600;letter-spacing:-.045em;
+  }
+  .hero h1 em{font-style:normal;position:relative;white-space:nowrap;color:var(--sage-deep)}
+  .hero h1 em::after{
+    content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.36em;
+    background:linear-gradient(transparent 38%,rgba(226,210,190,.75) 38%,rgba(226,210,190,.75) 92%,transparent 92%);
+    z-index:-1;border-radius:3px;
+  }
+  .hero__sub{margin-top:22px;max-width:33em;color:var(--muted);font-size:clamp(15px,1.55vw,17px);line-height:1.85}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero__meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:26px;border-top:1px dashed rgba(43,42,38,.14)}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:11px;
+    background:rgba(255,253,250,.7);border:1px solid var(--line);font-size:13px;color:var(--ink-soft);font-weight:500;
+  }
+  .chip b{font-weight:700;color:var(--ink)}
+  .chip svg{width:15px;height:15px;color:var(--sage);flex:none}
+
+  /* hero art */
+  .art{position:relative}
+  .art__frame{
+    position:relative;z-index:1;border-radius:30px;overflow:hidden;
+    background:linear-gradient(160deg,#F7EFE3 0%,#EFE6D6 45%,#DDE5D7 100%);
+    box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.7);
+    aspect-ratio:4/4.5;
+  }
+  .art__frame::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(70% 50% at 50% 0%,rgba(255,255,255,.65),transparent 60%);
+    pointer-events:none;
+  }
+  .art__frame svg{width:100%;height:100%;position:relative;z-index:1}
+  .art__card{
+    position:absolute;z-index:3;left:-5%;bottom:8%;
+    background:rgba(255,253,250,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:18px;padding:14px 18px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+    animation:float 7s ease-in-out infinite;
+  }
+  .art__card .ico{width:38px;height:38px;border-radius:12px;background:var(--sage-soft);display:grid;place-items:center;color:var(--sage-deep);flex:none}
+  .art__card strong{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+  .art__card span{font-size:12px;color:var(--muted)}
+  .art__tag{
+    position:absolute;z-index:3;right:6px;top:8%;background:var(--sage);color:#FFFDFA;
+    border-radius:14px;padding:10px 16px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    box-shadow:0 14px 26px -14px rgba(94,113,87,.9);transform:rotate(3deg);
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+  /* ---------- marquee strip ---------- */
+  .strip{position:relative;border-block:1px solid var(--line);background:rgba(255,253,250,.55);overflow:hidden}
+  .strip::before,.strip::after{
+    content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none;
+  }
+  .strip::before{left:0;background:linear-gradient(90deg,var(--ivory),transparent)}
+  .strip::after{right:0;background:linear-gradient(270deg,var(--ivory),transparent)}
+  .strip__track{display:flex;gap:0;white-space:nowrap;will-change:transform;animation:slide 34s linear infinite}
+  .strip__track span{
+    display:inline-flex;align-items:center;gap:14px;padding:15px 30px;
+    font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-deep);
+  }
+  .strip__track span::after{content:"◦";color:var(--beige);font-size:15px}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- strengths ---------- */
+  .section-pad{padding:clamp(64px,9vw,116px) 0}
+  .head{max-width:640px;margin-bottom:clamp(36px,5vw,56px)}
+  .head .lead{margin-top:18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-sm);
+    transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(124,143,115,.35)}
+  .card__num{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--beige)}
+  .card__ico{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--sage-soft),#F1F4EC);color:var(--sage-deep);
+    border:1px solid rgba(124,143,115,.18);
+  }
+  .card__ico svg{width:25px;height:25px}
+  .card h3{font-size:18.5px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
+  .card p{font-size:14.5px;color:var(--muted);line-height:1.8}
+  .card__foot{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:600;color:var(--sage-deep);letter-spacing:-.01em}
+
+  /* ---------- program / price ---------- */
+  .program{background:linear-gradient(180deg,transparent,rgba(239,228,212,.42) 18%,rgba(239,228,212,.42) 82%,transparent)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(24px,3vw,32px);box-shadow:var(--shadow-sm);overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s;
+  }
+  .plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .plan--feature{
+    background:linear-gradient(175deg,#3C4A36 0%,#2F3A2B 100%);color:#F6F1E8;border-color:transparent;
+    box-shadow:0 30px 60px -30px rgba(47,58,43,.75);
+  }
+  .plan--feature .plan__label,.plan--feature .plan__desc,.plan--feature .plan__row dt,.plan--feature .plan__note{color:rgba(246,241,232,.72)}
+  .plan--feature .plan__price,.plan--feature .plan__row dd{color:#FFFDFA}
+  .plan--feature .plan__rows li{border-color:rgba(246,241,232,.16)}
+  .plan__badge{
+    position:absolute;right:18px;top:18px;background:var(--sage-soft);color:#2F3A2B;
+    font-size:11.5px;font-weight:700;letter-spacing:-.01em;padding:6px 12px;border-radius:999px;
+  }
+  .plan__label{font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--sage-deep)}
+  .plan h3{font-size:22px;font-weight:700;letter-spacing:-.035em;margin-top:10px}
+  .plan__desc{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.65;min-height:2.6em}
+  .plan__price{display:flex;align-items:baseline;gap:4px;margin-top:22px;font-weight:700;letter-spacing:-.04em}
+  .plan__price b{font-size:clamp(28px,3.4vw,36px)}
+  .plan__price span{font-size:14px;font-weight:600;opacity:.7}
+  .plan__note{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .plan__rows{margin-top:22px;padding-top:6px}
+  .plan__rows li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .plan__rows dt{color:var(--muted);font-weight:500}
+  .plan__rows dd{margin:0;font-weight:600;letter-spacing:-.02em}
+  .plan .btn{margin-top:22px}
+  .plan--feature .btn--primary{background:#F6F1E8;color:#2F3A2B;box-shadow:none}
+  .plan--feature .btn--primary:hover{background:#fff}
+  .price-foot{
+    margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+    background:rgba(255,253,250,.8);border:1px dashed rgba(124,143,115,.45);
+    border-radius:18px;padding:16px 22px;font-size:13.5px;color:var(--ink-soft);
+  }
+  .price-foot b{color:var(--sage-deep)}
+
+  /* ---------- teacher & space ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .split--rev .split__media{order:2}
+  .photo{
+    position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    background:linear-gradient(155deg,#EFE6D6,#DDE5D7);border:1px solid rgba(255,255,255,.6);
+  }
+  .photo svg{width:100%;height:100%;aspect-ratio:5/4}
+  .photo__cap{
+    position:absolute;left:16px;bottom:16px;background:rgba(255,253,250,.9);backdrop-filter:blur(6px);
+    border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    border:1px solid var(--line);
+  }
+  .split__body h2{margin-bottom:18px}
+  .split__body p{color:var(--muted);font-size:15.5px;line-height:1.9}
+  .quote{
+    margin:26px 0 0;padding:20px 24px;border-left:2px solid var(--sage);
+    background:rgba(255,253,250,.65);border-radius:0 16px 16px 0;
+    font-size:15.5px;line-height:1.8;color:var(--ink-soft);font-weight:500;
+  }
+  .teacher-list{margin-top:26px;display:grid;gap:10px}
+  .teacher-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-soft)}
+  .teacher-list svg{width:17px;height:17px;color:var(--sage);flex:none;margin-top:3px}
+  .space-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:26px}
+  .space-grid div{border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#EFE6D6,#DDE5D7);box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.6)}
+  .space-grid div svg{width:100%;height:100%;aspect-ratio:1/1}
+  .space-grid div:first-child svg{aspect-ratio:1/1}
+
+  /* ---------- visit + form ---------- */
+  .visit{background:linear-gradient(180deg,rgba(239,228,212,.42),transparent 30%)}
+  .visit__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(22px,4vw,48px);align-items:start}
+  .info{border-radius:var(--radius);border:1px solid var(--line);background:var(--white);padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-sm)}
+  .info h3{font-size:16px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+  .info h3 svg{width:18px;height:18px;color:var(--sage)}
+  .info dl{margin:0;display:grid;gap:16px}
+  .info dt{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .info dd{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.75}
+  .map{
+    position:relative;margin-top:22px;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    background:#EDEEE6;
+  }
+  .map svg{width:100%;height:auto;aspect-ratio:16/10}
+  .map__pin{
+    position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);
+    background:var(--sage-deep);color:#FFFDFA;font-size:11.5px;font-weight:700;
+    padding:6px 10px;border-radius:9px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);white-space:nowrap;
+  }
+  .map__pin::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+  .hours{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+  .hours b{color:var(--ink-soft);font-weight:600}
+
+  /* form */
+  .form-card{
+    position:relative;border-radius:var(--radius);padding:clamp(24px,3.4vw,38px);
+    background:linear-gradient(180deg,#FFFDFA,#FBF6EE);
+    border:1px solid rgba(124,143,115,.28);box-shadow:var(--shadow);
+  }
+  .form-card h3{font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spacing:-.035em}
+  .form-card > p{font-size:13.5px;color:var(--muted);margin-top:8px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field--full{grid-column:1/-1}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:-.01em}
+  .field label .req{color:#B4664A;margin-left:2px}
+  .field input,.field select{
+    width:100%;padding:13px 15px;font:inherit;font-size:14.5px;color:var(--ink);
+    background:#FFFDFA;border:1px solid rgba(43,42,38,.16);border-radius:12px;
+    transition:border-color .2s,box-shadow .2s,background .2s;appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237C776D' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer;
+  }
+  .field input::placeholder{color:#A9A39A}
+  .field input:hover,.field select:hover{border-color:rgba(43,42,38,.28)}
+  .field input:focus,.field select:focus{
+    outline:none;border-color:var(--sage);box-shadow:0 0 0 4px rgba(124,143,115,.16);background:#fff;
+  }
+  .field.is-error input,.field.is-error select{border-color:#C8735A;box-shadow:0 0 0 4px rgba(200,115,90,.14)}
+  .err{font-size:11.5px;color:#B4664A;font-weight:600;display:none}
+  .field.is-error .err{display:block}
+  .agree{grid-column:1/-1;display:flex;align-items:flex-start;gap:9px;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .agree input{margin:3px 0 0;accent-color:var(--sage);width:16px;height:16px;flex:none}
+  .agree a{text-decoration:underline;text-underline-offset:2px;color:var(--ink-soft)}
+  .form-card .btn{margin-top:20px}
+  .form-note{margin-top:12px;text-align:center;font-size:11.5px;color:#9A948A}
+  .form-success{
+    display:none;text-align:center;padding:22px 6px 8px;
+  }
+  .form-success.is-on{display:block}
+  .form-success .tick{
+    width:58px;height:58px;margin:0 auto 16px;border-radius:50%;
+    background:var(--sage-soft);display:grid;place-items:center;color:var(--sage-deep);
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  .form-success h4{font-size:18px;font-weight:700;letter-spacing:-.03em}
+  .form-success p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .form-success .btn{margin-top:18px}
+  @keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:rgba(255,253,250,.6);padding:44px 0 34px;margin-top:clamp(50px,7vw,90px)}
+  .foot{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+  .foot__brand{max-width:340px}
+  .foot__brand p{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:12px}
+  .foot__cols{display:flex;flex-wrap:wrap;gap:clamp(26px,5vw,64px);font-size:13px;color:var(--muted)}
+  .foot__cols h4{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+  .foot__cols li{margin-bottom:6px}
+  .foot__cols a:hover{color:var(--sage-deep)}
+  .copy{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:#9A948A;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);
+    background:#2F3A2B;color:#F6F1E8;padding:13px 22px;border-radius:14px;font-size:13.5px;font-weight:600;
+    box-shadow:0 20px 40px -18px rgba(0,0,0,.55);z-index:200;transition:transform .45s cubic-bezier(.2,1.1,.3,1);
+    display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);
+  }
+  .toast.is-on{transform:translate(-50%,0)}
+  .toast svg{width:16px;height:16px;color:#B9CBAE;flex:none}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.is-in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero__inner{grid-template-columns:1fr;gap:40px}
+    .art{max-width:440px;margin-inline:auto;width:100%}
+    .art__frame{aspect-ratio:4/4.2}
+    .cards,.price-grid{grid-template-columns:1fr}
+    .split,.visit__grid{grid-template-columns:1fr}
+    .split--rev .split__media{order:0}
+    .photo svg{aspect-ratio:16/11}
+    .nav__links{display:none}
+    .nav__cta{display:none}
+    .nav__toggle{display:inline-flex}
+    .plan--feature{order:-1}
+  }
+  @media (max-width:430px){
+    .brand small{display:none}
+    .brand{font-size:16px}
+  }
+  @media (max-width:620px){
+    .wrap{padding-inline:18px}
+    .hero{padding-top:26px}
+    .hero h1{font-size:clamp(30px,8.6vw,40px)}
+    .hero__actions .btn{flex:1 1 100%}
+    .hero__meta{gap:8px}
+    .chip{font-size:12px;padding:7px 12px}
+    .form-grid{grid-template-columns:1fr}
+    .art__card{left:-2%;bottom:5%;padding:11px 14px}
+    .art__tag{right:2px;font-size:11.5px;padding:8px 12px}
+    .space-grid{grid-template-columns:1fr}
+    .price-foot{flex-direction:column;align-items:flex-start;text-align:left}
+    .toast{left:14px;right:14px;transform:translate(0,150%)}
+    .toast.is-on{transform:translate(0,0)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="온결 필라테스 스튜디오 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FAF6F0" stroke-width="1.8" stroke-linecap="round">
+          <path d="M7 17c3-.8 4-3.4 4-6s2-4.2 6-4.2"/>
+          <circle cx="16.4" cy="6.8" r="1.1" fill="#FAF6F0" stroke="none"/>
+        </svg>
+      </span>
+      <span>온결 필라테스<small>Onggyeol Studio</small></span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="#why">온결의 기준</a>
+      <a href="#program">프로그램 · 가격</a>
+      <a href="#teacher">강사 · 공간</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#visit">무료 체험 신청</a>
+    <a class="btn btn--primary nav__toggle" href="#visit" style="padding:10px 16px;font-size:13px">체험 신청</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <div class="hero__badge"><span class="dot" aria-hidden="true"></span> 마포 성미산 · 정원 4인 소수 정예</div>
+        <h1>몸의 결을 따라<br /><em>천천히, 단단해지는</em> 시간</h1>
+        <p class="hero__sub">
+          빠르게 따라 하는 운동이 아니라, 내 몸이 어디서 굳어 있는지부터 읽는 수업.
+          체형 분석으로 시작해 한 사람의 몸에 맞춰 설계하는 온결 필라테스입니다.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#visit">
+            무료 체험 신청하기
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#program">프로그램 · 가격 보기</a>
+        </div>
+        <div class="hero__meta">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            <b>최대 4명</b> 그룹 정원
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>
+            <b>성미산로</b> 도보 4분
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <b>1회 50분</b> 프라이빗
+          </span>
+        </div>
+      </div>
+
+      <!-- hero artwork (inline SVG, no external images) -->
+      <div class="art">
+        <div class="art__frame">
+          <svg viewBox="0 0 420 472" role="img" aria-label="따뜻한 빛이 드는 아치와 필라테스 링, 척추의 흐름을 표현한 일러스트">
+            <defs>
+              <linearGradient id="h1a" x1="0" y1="0" x2=".35" y2="1">
+                <stop offset="0" stop-color="#FDF7EC"/><stop offset=".55" stop-color="#F4EBDB"/><stop offset="1" stop-color="#DFE7D6"/>
+              </linearGradient>
+              <linearGradient id="h1arch" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFDF8" stop-opacity=".78"/><stop offset=".55" stop-color="#FFFDF8" stop-opacity=".4"/><stop offset="1" stop-color="#FFFDF8" stop-opacity=".12"/>
+              </linearGradient>
+              <linearGradient id="h1ring" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#AFC1A4"/><stop offset="1" stop-color="#55684E"/>
+              </linearGradient>
+              <radialGradient id="h1sun" cx=".36" cy=".32" r=".78">
+                <stop offset="0" stop-color="#FDEFD5"/><stop offset="1" stop-color="#EFDCB9"/>
+              </radialGradient>
+              <linearGradient id="h1fl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9DCC7"/><stop offset="1" stop-color="#D5C3A5"/>
+              </linearGradient>
+            </defs>
+            <rect width="420" height="472" fill="url(#h1a)"/>
+            <g opacity=".38">
+              <path d="M322 18 268 172h40L362 18z" fill="#FFFDF7"/>
+              <path d="M258 18 204 172h24L282 18z" fill="#FFFDF7" opacity=".7"/>
+            </g>
+            <circle cx="296" cy="126" r="40" fill="url(#h1sun)"/>
+            <path d="M96 442V240a110 110 0 0 1 220 0v202z" fill="url(#h1arch)"/>
+            <path d="M96 442V240a110 110 0 0 1 220 0v202" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity=".85"/>
+            <circle cx="296" cy="126" r="54" fill="none" stroke="#EBDCC1" stroke-width="1.2" opacity=".75"/>
+            <path d="M0 398h420v74H0z" fill="url(#h1fl)"/>
+            <path d="M0 398h420" stroke="#C9B899" stroke-width="1.4" opacity=".9"/>
+            <path d="M78 398h268l26 40H52z" fill="#7C8F73" opacity=".16"/>
+            <rect x="104" y="404" width="216" height="12" rx="6" fill="#7C8F73" opacity=".28"/>
+            <rect x="128" y="415" width="168" height="8" rx="4" fill="#5E7157" opacity=".2"/>
+            <ellipse cx="256" cy="392" rx="66" ry="9" fill="#8B7B62" opacity=".16"/>
+            <g transform="translate(254 336)">
+              <circle r="54" fill="none" stroke="url(#h1ring)" stroke-width="11"/>
+              <circle r="54" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity=".3"/>
+              <rect x="-76" y="-14" width="22" height="28" rx="10" fill="#55684E"/>
+              <rect x="54" y="-14" width="22" height="28" rx="10" fill="#55684E"/>
+            </g>
+            <g stroke="#7C8F73" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85">
+              <path d="M62 398c1-48 6-82 20-114"/>
+              <path d="M73 348c-14-5-22-15-24-28 14 0 24 9 28 21"/>
+              <path d="M80 318c13-8 18-21 15-34-13 4-21 17-21 29"/>
+              <path d="M83 290c-10-7-15-17-13-29 12 4 19 14 19 26"/>
+              <path d="M86 266c9-9 11-20 8-31-11 5-16 17-14 28"/>
+            </g>
+            <g stroke="#A8BBA0" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75">
+              <path d="M378 398c0-30-3-52-10-72"/>
+              <path d="M371 356c11-5 16-13 18-24-12 1-19 7-22 16"/>
+              <path d="M369 330c-9-6-13-16-12-27 11 4 17 14 17 25"/>
+            </g>
+            <g fill="#FFFDF7" opacity=".85">
+              <circle cx="336" cy="196" r="2.8"/><circle cx="356" cy="230" r="1.8"/><circle cx="186" cy="158" r="2.4"/>
+              <circle cx="152" cy="204" r="1.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="art__tag">오늘 정원 1자리</div>
+        <div class="art__card">
+          <span class="ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/></svg>
+          </span>
+          <div>
+            <strong>첫 수업은 체형 분석부터</strong>
+            <span>30분 진단 + 50분 클래스</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STRIP ============ -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track">
+      <span>Reformer</span><span>1:1 Private</span><span>Body Reading</span><span>Small Group</span><span>Breath &amp; Spine</span><span>Posture Care</span>
+      <span>Reformer</span><span>1:1 Private</span><span>Body Reading</span><span>Small Group</span><span>Breath &amp; Spine</span><span>Posture Care</span>
+    </div>
+  </div>
+
+  <!-- ============ STRENGTHS ============ -->
+  <section class="section-pad" id="why">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Why Onggyeol</div>
+        <h2 class="h2">운동을 잘하는 곳이 아니라,<br />내 몸을 제대로 보는 곳</h2>
+        <p class="lead">같은 동작도 사람마다 다른 이유로 어렵습니다. 온결은 정원을 줄이고, 보는 시간을 늘렸습니다.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__num">01</div>
+          <div class="card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/>
+              <path d="M2.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M14 19.5a4.6 4.6 0 0 1 7.5-3.5"/>
+            </svg>
+          </div>
+          <h3>정원 4인,<br />한 사람을 위한 시선</h3>
+          <p>그룹 수업도 4명을 넘지 않습니다. 강사가 매 세트 손끝까지 확인하고, 오늘의 컨디션에 맞춰 강도를 조절합니다.</p>
+          <div class="card__foot">그룹 4인 · 1:1 프라이빗 운영</div>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.08s">
+          <div class="card__num">02</div>
+          <div class="card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3.5c-1.2 3.4.6 5.4 1.8 7.2 1.1 1.7 1.2 3.6-.3 5.3-1.4 1.6-3.3 2-4.8 1"/>
+              <path d="M15.5 3.5c1.2 3.4-.6 5.4-1.8 7.2"/>
+              <circle cx="12" cy="3.2" r="1.2" fill="currentColor" stroke="none"/>
+              <path d="M12 21v-1.8"/>
+            </svg>
+          </div>
+          <h3>체형 분석 후<br />설계하는 개인 큐잉</h3>
+          <p>첫 방문에 골반·어깨·호흡 패턴을 확인합니다. 굳은 곳은 풀고, 약한 곳은 깨우는 순서로 4주 커리큘럼을 짭니다.</p>
+          <div class="card__foot">30분 체형 진단 포함</div>
+        </article>
+
+        <article class="card reveal" style="transition-delay:.16s">
+          <div class="card__num">03</div>
+          <div class="card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 21V10a8 8 0 0 1 16 0v11"/><path d="M4 21h16"/><path d="M12 3v6"/><path d="M9 9h6"/>
+              <path d="M4 14h16"/>
+            </svg>
+          </div>
+          <h3>온도와 조도까지<br />세심한 공간</h3>
+          <p>천장 3.2m의 조용한 2층 공간. 24℃, 낮은 조도, 은은한 시더 향으로 수업 전부터 몸이 이완되도록 준비합니다.</p>
+          <div class="card__foot">샤워실 · 개인 락커 완비</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAM / PRICE ============ -->
+  <section class="section-pad program" id="program">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Program &amp; Price</div>
+        <h2 class="h2">내 일정에 맞는 세 가지 방식</h2>
+        <p class="lead">모든 수업은 50분, 체형 분석과 스트레칭이 포함됩니다. 횟수권은 12주 내 사용을 권장합니다.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="plan reveal">
+          <div class="plan__label">Group</div>
+          <h3>그룹 클래스</h3>
+          <p class="plan__desc">최대 4인. 같은 목표를 가진 분들과<br />호흡을 맞추며 기초를 다집니다.</p>
+          <div class="plan__price"><b>240,000</b><span>원 / 8회</span></div>
+          <div class="plan__note">회당 30,000원 · 주 2회 권장</div>
+          <ul class="plan__rows">
+            <li><dt>수업 시간</dt><dd>50분</dd></li>
+            <li><dt>정원</dt><dd>최대 4명</dd></li>
+            <li><dt>포함</dt><dd>체형 분석 1회</dd></li>
+            <li><dt>유효 기간</dt><dd>12주</dd></li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#visit">그룹 체험 신청</a>
+        </article>
+
+        <article class="plan plan--feature reveal" style="transition-delay:.08s">
+          <div class="plan__badge">가장 많이 선택</div>
+          <div class="plan__label">Private 1:1</div>
+          <h3>1:1 프라이빗</h3>
+          <p class="plan__desc">통증 이력·체형에 맞춘 개인 커리큘럼.<br />일정에 맞춰 시간대를 고정합니다.</p>
+          <div class="plan__price"><b>590,000</b><span>원 / 10회</span></div>
+          <div class="plan__note">회당 59,000원 · 강사 전담</div>
+          <ul class="plan__rows">
+            <li><dt>수업 시간</dt><dd>50분</dd></li>
+            <li><dt>정원</dt><dd>1명</dd></li>
+            <li><dt>포함</dt><dd>체형 분석 + 4주 설계</dd></li>
+            <li><dt>유효 기간</dt><dd>12주</dd></li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="#visit">1:1 체험 신청</a>
+        </article>
+
+        <article class="plan reveal" style="transition-delay:.16s">
+          <div class="plan__label">Duet 2:1</div>
+          <h3>2:1 듀엣</h3>
+          <p class="plan__desc">친구·배우자와 함께. 두 사람의<br />컨디션을 모두 챙기는 수업.</p>
+          <div class="plan__price"><b>420,000</b><span>원 / 10회</span></div>
+          <div class="plan__note">회당 42,000원 · 2인 기준</div>
+          <ul class="plan__rows">
+            <li><dt>수업 시간</dt><dd>50분</dd></li>
+            <li><dt>정원</dt><dd>2명</dd></li>
+            <li><dt>포함</dt><dd>체형 분석 각 1회</dd></li>
+            <li><dt>유효 기간</dt><dd>12주</dd></li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#visit">듀엣 체험 신청</a>
+        </article>
+      </div>
+
+      <div class="price-foot reveal">
+        <span><b>첫 수업 20,000원</b> · 체험 후 4주 안에 등록하면 체험비 전액 차감</span>
+        <a class="btn btn--ghost" href="#visit" style="padding:10px 18px;font-size:13.5px">체험 가능 시간 확인</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEACHER ============ -->
+  <section class="section-pad" id="teacher" style="padding-bottom:0">
+    <div class="wrap split">
+      <div class="split__media reveal">
+        <div class="photo">
+          <svg viewBox="0 0 500 400" role="img" aria-label="아치를 배경으로 강사의 실루엣과 필라테스 매트를 표현한 일러스트">
+            <defs>
+              <linearGradient id="t1bg" x1="0" y1="0" x2=".55" y2="1">
+                <stop offset="0" stop-color="#F9F1E4"/><stop offset=".6" stop-color="#F1E6D5"/><stop offset="1" stop-color="#DFE7D7"/>
+              </linearGradient>
+              <linearGradient id="t1arch" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFDF8" stop-opacity=".92"/><stop offset="1" stop-color="#FFFDF8" stop-opacity=".18"/>
+              </linearGradient>
+              <linearGradient id="t1fig" gradientUnits="userSpaceOnUse" x1="150" y1="80" x2="380" y2="400">
+                <stop offset="0" stop-color="#5C6A52"/><stop offset="1" stop-color="#333D2B"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="400" fill="url(#t1bg)"/>
+            <circle cx="414" cy="80" r="54" fill="#FFFDF7" opacity=".45"/>
+            <g opacity=".35"><path d="M96 14 62 300h24L120 14z" fill="#FFFDF7"/></g>
+            <path d="M120 400V222a130 130 0 0 1 260 0v178z" fill="url(#t1arch)"/>
+            <path d="M120 400V222a130 130 0 0 1 260 0v178" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity=".8"/>
+            <path d="M0 338h500v62H0z" fill="#E2D2BE" opacity=".7"/>
+            <path d="M0 338h500" stroke="#CDBB9D" stroke-width="1.2" opacity=".75"/>
+            <!-- instructor silhouette -->
+            <g fill="url(#t1fig)">
+              <circle cx="250" cy="152" r="54"/>
+              <path d="M118 400v-76c0-72 59-132 132-132s132 60 132 132v76z"/>
+            </g>
+            <rect x="146" y="346" width="208" height="10" rx="5" fill="#7C8F73" opacity=".22"/>
+            <!-- rolled mat -->
+            <g transform="translate(372 320)">
+              <rect x="-26" y="-13" width="52" height="26" rx="13" fill="#B9A98D" opacity=".6"/>
+              <circle cx="-13" cy="0" r="12" fill="none" stroke="#8B7B62" stroke-width="2" opacity=".5"/>
+            </g>
+            <!-- ring resting -->
+            <g transform="translate(104 330)">
+              <circle r="24" fill="none" stroke="#7C8F73" stroke-width="5.5" opacity=".55"/>
+              <rect x="-35" y="-6" width="11" height="12" rx="5" fill="#7C8F73" opacity=".55"/>
+              <rect x="24" y="-6" width="11" height="12" rx="5" fill="#7C8F73" opacity=".55"/>
+            </g>
+            <g stroke="#7C8F73" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".78">
+              <path d="M56 336c2-38 6-62 15-86"/>
+              <path d="M65 298c-11-4-17-11-19-21 11 0 19 6 22 16"/>
+              <path d="M70 276c10-6 14-16 12-26-10 3-16 12-16 22"/>
+            </g>
+            <g fill="#FFFDF7" opacity=".8">
+              <circle cx="170" cy="128" r="2.4"/><circle cx="332" cy="142" r="1.8"/><circle cx="306" cy="100" r="2.2"/>
+            </g>
+          </svg>
+          <span class="photo__cap">원장 김서연 · 재활 필라테스 12년</span>
+        </div>
+      </div>
+      <div class="split__body reveal" style="transition-delay:.08s">
+        <div class="eyebrow">Instructor</div>
+        <h2 class="h2">"아프지 않게, 오래 할 수 있게"</h2>
+        <p>
+          대학병원 재활센터에서 6년, 스튜디오에서 6년. 수술 후 재활과 만성 허리 통증을 주로 다뤄 왔습니다.
+          온결에서는 동작의 개수를 세지 않습니다. 오늘 몸이 어디까지 받아들일 수 있는지를 봅니다.
+        </p>
+        <blockquote class="quote">"잘 따라 하는 것보다, 오늘 내 몸이 어디서 편해졌는지 알고 돌아가는 게 수업의 목적이라고 생각합니다."</blockquote>
+        <ul class="teacher-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            재활 필라테스 국제 자격 (STOTT Rehab)
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            척추·골반 통증 케어 누적 3,200세션
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            임산부·산후 회복 클래스 전담
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPACE ============ -->
+  <section class="section-pad" style="padding-top:clamp(56px,7vw,84px)">
+    <div class="wrap split split--rev">
+      <div class="split__body reveal">
+        <div class="eyebrow">Space</div>
+        <h2 class="h2">수업이 끝난 뒤에도<br />숨이 편한 공간</h2>
+        <p>
+          성미산 아래 조용한 2층, 창으로 오후 빛이 길게 들어옵니다.
+          리포머 3대와 캐딜락 1대, 매트 공간을 분리해 수업이 서로 방해되지 않도록 배치했습니다.
+        </p>
+        <div class="space-grid">
+          <div>
+            <svg viewBox="0 0 400 400" role="img" aria-label="리포머가 놓인 밝은 스튜디오 공간 일러스트">
+              <defs>
+                <linearGradient id="q1bg" x1="0" y1="0" x2=".4" y2="1">
+                  <stop offset="0" stop-color="#FBF3E6"/><stop offset="1" stop-color="#E9EDE0"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#q1bg)"/>
+              <path d="M96 250V132a84 84 0 0 1 168 0v118z" fill="#FFFDF8" opacity=".55"/>
+              <path d="M0 288h400v112H0z" fill="#E4D5BE" opacity=".8"/>
+              <path d="M0 288h400" stroke="#CDBB9D" stroke-width="1.2" opacity=".8"/>
+              <g>
+                <rect x="52" y="252" width="250" height="12" rx="6" fill="#5C6F55" opacity=".45"/>
+                <rect x="72" y="264" width="10" height="42" rx="5" fill="#8B7B62" opacity=".5"/>
+                <rect x="272" y="264" width="10" height="42" rx="5" fill="#8B7B62" opacity=".5"/>
+                <rect x="66" y="240" width="122" height="13" rx="6.5" fill="#7C8F73" opacity=".38"/>
+                <rect x="196" y="236" width="74" height="17" rx="8.5" fill="#7C8F73" opacity=".26"/>
+                <path d="M188 246h10" stroke="#8B7B62" stroke-width="3"/>
+              </g>
+              <g stroke="#8FA487" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75">
+                <path d="M330 288c0-26 3-44 10-60"/>
+                <path d="M338 258c10-4 15-12 16-22-11 0-18 7-19 16"/>
+              </g>
+              <circle cx="318" cy="66" r="26" fill="#FFFDF8" opacity=".7"/>
+            </svg>
+          </div>
+          <div>
+            <svg viewBox="0 0 400 400" role="img" aria-label="라커와 벤치가 있는 탈의 공간 일러스트">
+              <defs>
+                <linearGradient id="q2bg" x1="0" y1="0" x2=".4" y2="1">
+                  <stop offset="0" stop-color="#EEF2E7"/><stop offset="1" stop-color="#E2E9D9"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#q2bg)"/>
+              <rect x="46" y="58" width="152" height="230" rx="10" fill="#FFFDF8" opacity=".8"/>
+              <path d="M122 58v230" stroke="#DDE5D7" stroke-width="3.4"/>
+              <g fill="#7C8F73" opacity=".45">
+                <circle cx="106" cy="150" r="5"/><circle cx="138" cy="150" r="5"/>
+                <circle cx="106" cy="228" r="5"/><circle cx="138" cy="228" r="5"/>
+              </g>
+              <path d="M0 300h400v100H0z" fill="#DDE5D7" opacity=".85"/>
+              <g>
+                <rect x="228" y="200" width="128" height="14" rx="7" fill="#B9A98D" opacity=".6"/>
+                <rect x="244" y="214" width="11" height="44" rx="5.5" fill="#B9A98D" opacity=".5"/>
+                <rect x="330" y="214" width="11" height="44" rx="5.5" fill="#B9A98D" opacity=".5"/>
+              </g>
+              <g>
+                <rect x="238" y="128" width="46" height="60" rx="8" fill="#FFFDF8" opacity=".85"/>
+                <path d="M252 148h18" stroke="#A8BBA0" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="304" cy="86" r="22" fill="#FFFDF8" opacity=".7"/>
+              </g>
+              <g stroke="#8FA487" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8">
+                <path d="M76 300c0-24 3-40 10-56"/>
+                <path d="M84 272c-10-4-15-11-16-20 10 0 17 6 19 15"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="split__media reveal" style="transition-delay:.08s">
+        <div class="photo">
+          <svg viewBox="0 0 500 400" role="img" aria-label="오후 햇빛이 길게 들어오는 스튜디오 창가 일러스트">
+            <defs>
+              <linearGradient id="p2bg" x1="0" y1="0" x2=".5" y2="1">
+                <stop offset="0" stop-color="#FCF4E7"/><stop offset=".6" stop-color="#F2E9D9"/><stop offset="1" stop-color="#E6ECDE"/>
+              </linearGradient>
+              <linearGradient id="p2wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFDF8" stop-opacity=".9"/><stop offset="1" stop-color="#FFFDF8" stop-opacity=".18"/>
+              </linearGradient>
+              <linearGradient id="p2fl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E7DBC7"/><stop offset="1" stop-color="#D8C7AB"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="400" fill="url(#p2bg)"/>
+            <path d="M126 286V150a104 104 0 0 1 208 0v136z" fill="url(#p2wall)"/>
+            <path d="M126 286V150a104 104 0 0 1 208 0v136" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity=".85"/>
+            <path d="M230 46v240M126 168h208" stroke="#EADFCB" stroke-width="2.4" opacity=".9"/>
+            <circle cx="286" cy="118" r="34" fill="#F8E8C9"/>
+            <path d="M0 286h500v114H0z" fill="url(#p2fl)"/>
+            <path d="M0 286h500" stroke="#C9B697" stroke-width="1.4" opacity=".8"/>
+            <!-- light shafts on floor -->
+            <g opacity=".5">
+              <path d="M172 286h66l-58 96h-74z" fill="#FFFDF7"/>
+              <path d="M268 286h44l-40 96h-40z" fill="#FFFDF7" opacity=".7"/>
+            </g>
+            <rect x="120" y="304" width="208" height="12" rx="6" fill="#7C8F73" opacity=".3"/>
+            <rect x="146" y="316" width="156" height="8" rx="4" fill="#5E7157" opacity=".18"/>
+            <g transform="translate(386 340)">
+              <circle r="34" fill="none" stroke="#5C6F55" stroke-width="7" opacity=".7"/>
+              <circle cx="-13" cy="0" r="5" fill="#5C6F55" opacity=".7"/><circle cx="13" cy="0" r="5" fill="#5C6F55" opacity=".7"/>
+            </g>
+            <!-- plant -->
+            <g stroke="#7C8F73" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".82">
+              <path d="M62 330c0-40 4-66 16-92"/>
+              <path d="M72 292c-13-4-20-14-22-26 14 1 22 9 25 21"/>
+              <path d="M78 268c12-7 16-19 14-30-13 3-20 15-20 27"/>
+              <path d="M82 244c-10-6-14-16-12-28 12 4 18 15 18 26"/>
+            </g>
+            <path d="M44 330h42l-6 32H50z" fill="#B9A98D" opacity=".55"/>
+            <g fill="#FFFDF7" opacity=".85">
+              <circle cx="160" cy="210" r="3"/><circle cx="186" cy="248" r="2.2"/><circle cx="140" cy="262" r="2.4"/>
+            </g>
+          </svg>
+          <span class="photo__cap">성미산로 2층 · 42평 단독 공간</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT + FORM ============ -->
+  <section class="section-pad visit" id="visit">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Visit &amp; Trial</div>
+        <h2 class="h2">오시는 길, 그리고<br />첫 수업 안내</h2>
+        <p class="lead">체험은 하루 3팀만 받습니다. 아래 신청서를 남겨 주시면 24시간 안에 가능한 시간으로 연락드립니다.</p>
+      </div>
+
+      <div class="visit__grid">
+        <!-- info -->
+        <div class="info reveal">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>
+            스튜디오 위치
+          </h3>
+          <dl>
+            <div>
+              <dt>Address</dt>
+              <dd>서울 마포구 성미산로 000, 2층<br />(가상 주소 · 샘플 페이지)</dd>
+            </div>
+            <div>
+              <dt>오시는 길</dt>
+              <dd>홍대입구역 3번 출구 도보 11분<br />마포구청역 2번 출구 도보 7분<br />건물 뒤편 주차 2대 가능</dd>
+            </div>
+            <div>
+              <dt>운영 시간</dt>
+              <dd class="hours">
+                <span><b>평일</b> 07:00 – 22:00</span>
+                <span><b>토</b> 09:00 – 16:00</span>
+                <span><b>일·공휴일</b> 휴무</span>
+              </dd>
+            </div>
+            <div>
+              <dt>문의</dt>
+              <dd>카카오톡 채널 <b>@온결필라테스</b><br />050-0000-0000 (평일 10:00–19:00)</dd>
+            </div>
+          </dl>
+
+          <div class="map" role="img" aria-label="스튜디오 주변 약도">
+            <svg viewBox="0 0 400 250" aria-hidden="true">
+              <rect width="400" height="250" fill="#EDEEE6"/>
+              <g stroke="#DDE1D5" stroke-width="16">
+                <path d="M0 96h400"/><path d="M132 0v250"/><path d="M0 186h400"/><path d="M288 0v250"/>
+              </g>
+              <g stroke="#F7F8F2" stroke-width="1.6" stroke-dasharray="7 7">
+                <path d="M0 96h400"/><path d="M132 0v250"/>
+              </g>
+              <rect x="20" y="110" width="90" height="56" rx="6" fill="#DCE3D3"/>
+              <rect x="160" y="18" width="104" height="60" rx="6" fill="#E4DFD2"/>
+              <rect x="306" y="110" width="76" height="58" rx="6" fill="#E4DFD2"/>
+              <rect x="160" y="204" width="104" height="34" rx="6" fill="#DCE3D3"/>
+              <circle cx="200" cy="115" r="30" fill="#7C8F73" opacity=".14"/>
+              <circle cx="200" cy="115" r="7" fill="#5E7157"/>
+              <text x="200" y="152" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9" fill="#8B8578">성미산로</text>
+              <text x="60" y="90" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="9" fill="#9A948A">동교로</text>
+            </svg>
+            <span class="map__pin">온결 필라테스 2F</span>
+          </div>
+        </div>
+
+        <!-- form -->
+        <div class="form-card reveal" style="transition-delay:.08s">
+          <div id="formArea">
+            <h3>무료 체험 신청</h3>
+            <p>30분 체형 진단 + 50분 수업 · 체험비 20,000원</p>
+            <form id="trialForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-name">이름<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name" />
+                  <span class="err">이름을 입력해 주세요.</span>
+                </div>
+                <div class="field">
+                  <label for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" maxlength="13" />
+                  <span class="err">연락 가능한 번호를 정확히 입력해 주세요.</span>
+                </div>
+                <div class="field">
+                  <label for="f-program">희망 프로그램</label>
+                  <select id="f-program" name="program">
+                    <option value="">선택해 주세요</option>
+                    <option>그룹 클래스 (4인)</option>
+                    <option>2:1 듀엣</option>
+                    <option>1:1 프라이빗</option>
+                    <option>아직 고민 중이에요</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-time">희망 시간대</label>
+                  <select id="f-time" name="time">
+                    <option value="">선택해 주세요</option>
+                    <option>평일 오전 (07–12시)</option>
+                    <option>평일 오후 (12–18시)</option>
+                    <option>평일 저녁 (18–22시)</option>
+                    <option>토요일 오전</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="f-note">몸 상태 · 궁금한 점 (선택)</label>
+                  <input id="f-note" name="note" type="text" placeholder="예) 오래 앉아 일해서 허리가 자주 뻐근해요" />
+                </div>
+                <div class="agree" id="agreeWrap">
+                  <input id="f-agree" type="checkbox" />
+                  <label for="f-agree" style="font-weight:500;font-size:12.5px;color:var(--muted)">
+                    개인정보 수집·이용에 동의합니다. (상담 목적, 3개월 보관 후 파기) <a href="#" onclick="return false;">내용 보기</a>
+                  </label>
+                </div>
+                <div class="field field--full" style="gap:0">
+                  <span class="err" id="agreeErr" style="margin-top:-6px">개인정보 수집·이용 동의가 필요합니다.</span>
+                </div>
+              </div>
+              <button class="btn btn--primary btn--block" type="submit">
+                체험 신청 완료하기
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p class="form-note">샘플 페이지입니다. 실제로 전송되는 정보는 없습니다.</p>
+            </form>
+          </div>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <div class="tick" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h4>신청이 접수되었어요</h4>
+            <p id="successMsg">가능한 시간을 확인해 24시간 안에 연락드립니다.<br />첫 방문은 편한 복장으로 와 주세요.</p>
+            <button class="btn btn--ghost" type="button" id="resetBtn">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot__brand">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FAF6F0" stroke-width="1.8" stroke-linecap="round">
+              <path d="M7 17c3-.8 4-3.4 4-6s2-4.2 6-4.2"/>
+              <circle cx="16.4" cy="6.8" r="1.1" fill="#FAF6F0" stroke="none"/>
+            </svg>
+          </span>
+          <span>온결 필라테스<small>Onggyeol Studio</small></span>
+        </a>
+        <p>몸의 결을 따라, 천천히 단단해지는 시간.<br />서울 마포구 성미산로 000, 2층</p>
+      </div>
+      <div class="foot__cols">
+        <div>
+          <h4>Program</h4>
+          <ul>
+            <li><a href="#program">그룹 클래스</a></li>
+            <li><a href="#program">2:1 듀엣</a></li>
+            <li><a href="#program">1:1 프라이빗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="#why">온결의 기준</a></li>
+            <li><a href="#teacher">강사 소개</a></li>
+            <li><a href="#visit">오시는 길</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>050-0000-0000</li>
+            <li>hello@onggyeol.example</li>
+            <li>카톡 @온결필라테스</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 온결 필라테스 스튜디오. All rights reserved.</span>
+      <span>본 페이지는 포트폴리오용 샘플로, 업체·인물·연락처는 모두 가상입니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastText">신청이 접수되었습니다</span>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- sticky nav shadow ---- */
+  var nav = document.getElementById("nav");
+  var onScroll = function () {
+    if (window.scrollY > 8) nav.classList.add("is-stuck");
+    else nav.classList.remove("is-stuck");
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---- toast ---- */
+  var toast = document.getElementById("toast");
+  var toastText = document.getElementById("toastText");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toast.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 3600);
+  }
+
+  /* ---- phone formatting ---- */
+  var phone = document.getElementById("f-phone");
+  phone.addEventListener("input", function () {
+    var d = phone.value.replace(/\D/g, "").slice(0, 11);
+    var out = d;
+    if (d.length > 3 && d.length <= 7) out = d.slice(0, 3) + "-" + d.slice(3);
+    else if (d.length > 7) out = d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(d.length - 4);
+    phone.value = out;
+  });
+
+  /* ---- validation helpers ---- */
+  function setError(input, on) {
+    var field = input.closest(".field");
+    if (field) field.classList.toggle("is-error", !!on);
+    input.setAttribute("aria-invalid", on ? "true" : "false");
+  }
+
+  var form = document.getElementById("trialForm");
+  var formArea = document.getElementById("formArea");
+  var success = document.getElementById("formSuccess");
+  var successMsg = document.getElementById("successMsg");
+  var agree = document.getElementById("f-agree");
+  var agreeErr = document.getElementById("agreeErr");
+  agreeErr.style.display = "none";
+
+  ["f-name", "f-phone"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", function () { setError(el, false); });
+  });
+
+  agree.addEventListener("change", function () {
+    agreeErr.style.display = agree.checked ? "none" : "block";
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = document.getElementById("f-name");
+    var ok = true;
+
+    if (!name.value.trim()) { setError(name, true); ok = false; }
+
+    var digits = phone.value.replace(/\D/g, "");
+    if (digits.length < 10) { setError(phone, true); ok = false; }
+
+    if (!agree.checked) { agreeErr.style.display = "block"; ok = false; }
+
+    if (!ok) {
+      var firstBad = form.querySelector(".field.is-error input");
+      if (firstBad) firstBad.focus();
+      showToast("입력하지 않은 항목이 있어요");
+      return;
+    }
+
+    agreeErr.style.display = "none";
+
+    var program = document.getElementById("f-program").value;
+    var time = document.getElementById("f-time").value;
+    var detail = [];
+    if (program) detail.push(program);
+    if (time) detail.push(time);
+
+    successMsg.innerHTML =
+      name.value.trim() + "님, 신청이 접수되었습니다.<br />" +
+      (detail.length ? detail.join(" · ") + " 기준으로 " : "") +
+      "가능한 시간을 확인해 24시간 안에 연락드립니다.";
+
+    formArea.style.display = "none";
+    success.classList.add("is-on");
+    showToast("체험 신청이 접수되었습니다");
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    form.reset();
+    ["f-name", "f-phone"].forEach(function (id) { setError(document.getElementById(id), false); });
+    success.classList.remove("is-on");
+    formArea.style.display = "";
+    document.getElementById("f-name").focus();
+  });
+
+  /* ---- CTA buttons that prefill program ---- */
+  document.querySelectorAll('a[href="#visit"]').forEach(function (a) {
+    a.addEventListener("click", function () {
+      var label = (a.textContent || "").trim();
+      var sel = document.getElementById("f-program");
+      if (sel.value) return;
+      if (label.indexOf("1:1") > -1) sel.value = "1:1 프라이빗";
+      else if (label.indexOf("듀엣") > -1) sel.value = "2:1 듀엣";
+      else if (label.indexOf("그룹") > -1) sel.value = "그룹 클래스 (4인)";
+    });
+  });
+})();
+</script>
+</body>
+</html>
