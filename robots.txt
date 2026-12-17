@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaeyoon409.github.io/Landing-portfolio/sitemap.xml

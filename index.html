@@ -4,8 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#FAF6F0" />
-<title>랜딩 페이지 샘플 | 포트폴리오</title>
-<meta name="description" content="소상공인·1인 브랜드를 위한 랜딩 페이지 시안 두 편. 필라테스 스튜디오와 비즈니스 영어 코칭 랜딩 페이지 샘플입니다." />
+<title>랜딩 페이지 샘플 &amp; 무료 계산기 | 포트폴리오</title>
+<meta name="description" content="소상공인·1인 브랜드를 위한 랜딩 페이지 시안 두 편과, 직접 만들어 운영하는 무료 계산기(연봉 실수령액·알바 주휴수당·자취 고정비)를 모아 둔 포트폴리오입니다." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://jaeyoon409.github.io/Landing-portfolio/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="포트폴리오" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="랜딩 페이지 샘플 &amp; 무료 계산기 | 포트폴리오" />
+<meta property="og:description" content="직접 디자인하고 구현한 랜딩 페이지 샘플 2편과 무료 계산기 2종을 한곳에 모았습니다." />
+<meta property="og:url" content="https://jaeyoon409.github.io/Landing-portfolio/" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232B2A26'/%3E%3Cpath d='M8 21l6-10 4 6 2-3 4 7' stroke='%23FAF6F0' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -74,7 +82,7 @@
     font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
     color:#7C8F73;
   }
-  .card h2{
+  .card h2,.card h3{
     font-size:21px;line-height:1.4;letter-spacing:-.02em;font-weight:700;margin:0;
   }
   .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
@@ -85,6 +93,15 @@
   }
   .go span{transition:transform .25s ease}
   a.card:hover .go span{transform:translateX(4px)}
+
+  .tools{margin-top:clamp(56px,8vw,84px);padding-top:clamp(36px,5vw,48px);border-top:1px solid var(--line)}
+  .tools .eyebrow{margin-bottom:14px}
+  .tools h2{
+    font-size:clamp(24px,3.6vw,32px);line-height:1.3;letter-spacing:-.03em;
+    font-weight:700;margin:0 0 10px;
+  }
+  .tools .sec-sub{font-size:15px;color:var(--ink-soft);margin:0 0 26px;max-width:52ch}
+  a.card.tool{background:linear-gradient(180deg,#FFFDFA 0%,#FBF8F2 100%)}
   footer{
     margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
     font-size:13px;color:var(--muted);
@@ -96,9 +113,9 @@
 </head>
 <body>
 <main class="wrap">
-  <p class="eyebrow">Landing Page Samples</p>
-  <h1>랜딩 페이지 시안 <em>두 편</em></h1>
-  <p class="lead">소상공인과 1인 브랜드를 가정해 직접 디자인하고 구현한 반응형 랜딩 페이지 샘플입니다. 각 카드를 누르면 실제 페이지로 이동합니다.</p>
+  <p class="eyebrow">Landing Page Samples &amp; Free Tools</p>
+  <h1>랜딩 페이지 시안 <em>두 편</em>,<br />그리고 무료 계산기</h1>
+  <p class="lead">소상공인과 1인 브랜드를 가정해 직접 디자인하고 구현한 반응형 랜딩 페이지 샘플입니다. 아래에는 직접 만들어 광고 없이 운영하는 무료 계산기도 함께 두었습니다. 각 카드를 누르면 실제 페이지로 이동합니다.</p>
 
   <div class="cards">
     <a class="card" href="./pilates/">
@@ -116,9 +133,31 @@
     </a>
   </div>
 
+  <section class="tools" aria-labelledby="toolsTitle">
+    <p class="eyebrow">Free Tools</p>
+    <h2 id="toolsTitle">광고 없는 무료 계산기</h2>
+    <p class="sec-sub">직접 만들어 운영 중인 계산기입니다. 설치도 회원가입도 없이 브라우저에서 바로 씁니다.</p>
+
+    <div class="cards">
+      <a class="card tool" href="./web-tools/salary-calculator/">
+        <span class="tag">계산기 02 · 연봉·월급</span>
+        <h3>2026·2027 연봉 실수령액 계산기</h3>
+        <p>국민연금 5.0%·건강보험·근로소득세를 뺀 월 실수령액과, 받고 싶은 금액에서 연봉을 역산하는 기능, 이직 인상률 비교까지.</p>
+        <span class="go">계산기 열기 <span>→</span></span>
+      </a>
+
+      <a class="card tool" href="./web-tools/alba-rent-calculator/">
+        <span class="tag">계산기 01 · 알바·자취</span>
+        <h3>알바 주휴수당·자취 고정비 계산기</h3>
+        <p>시급과 근무시간으로 주휴수당·실수령액을, 월세와 생활비로 한 달 고정비와 필요한 알바 시간을 계산합니다.</p>
+        <span class="go">계산기 열기 <span>→</span></span>
+      </a>
+    </div>
+  </section>
+
   <footer>
-    <span>HTML · CSS · JavaScript로 구현한 정적 페이지 샘플</span>
-    <a href="https://github.com/jaeyoon409/landing-portfolio">GitHub 저장소</a>
+    <span>HTML · CSS · JavaScript로 구현한 정적 페이지</span>
+    <a href="https://github.com/jaeyoon409/Landing-portfolio">GitHub 저장소</a>
   </footer>
 </main>
 </body>
