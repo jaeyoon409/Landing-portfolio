@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#FAF6F0" />
 <title>랜딩 페이지 샘플 &amp; 무료 계산기 | 포트폴리오</title>
-<meta name="description" content="소상공인·1인 브랜드를 위한 랜딩 페이지 시안 두 편과, 직접 만들어 운영하는 무료 계산기(연봉 실수령액·알바 주휴수당·자취 고정비)를 모아 둔 포트폴리오입니다." />
+<meta name="description" content="소상공인·1인 브랜드를 위한 랜딩 페이지 시안 두 편과, 직접 만들어 운영하는 무료 계산기(연봉 실수령액·알바 주휴수당·자취 고정비·퇴직금·실업급여)를 모아 둔 포트폴리오입니다." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://jaeyoon409.github.io/Landing-portfolio/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="포트폴리오" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:title" content="랜딩 페이지 샘플 &amp; 무료 계산기 | 포트폴리오" />
-<meta property="og:description" content="직접 디자인하고 구현한 랜딩 페이지 샘플 2편과 무료 계산기 2종을 한곳에 모았습니다." />
+<meta property="og:description" content="직접 디자인하고 구현한 랜딩 페이지 샘플 2편과 무료 계산기 3종을 한곳에 모았습니다." />
 <meta property="og:url" content="https://jaeyoon409.github.io/Landing-portfolio/" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -102,6 +102,7 @@
   }
   .tools .sec-sub{font-size:15px;color:var(--ink-soft);margin:0 0 26px;max-width:52ch}
   a.card.tool{background:linear-gradient(180deg,#FFFDFA 0%,#FBF8F2 100%)}
+  @media(min-width:860px){.tools .cards{grid-template-columns:repeat(3,1fr)}}
   footer{
     margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
     font-size:13px;color:var(--muted);
@@ -139,6 +140,13 @@
     <p class="sec-sub">직접 만들어 운영 중인 계산기입니다. 설치도 회원가입도 없이 브라우저에서 바로 씁니다.</p>
 
     <div class="cards">
+      <a class="card tool" href="./web-tools/severance-calculator/">
+        <span class="tag">계산기 03 · 퇴직금·실업급여</span>
+        <h3>2026 퇴직금·실업급여 계산기</h3>
+        <p>입사일과 마지막 근무일로 법정 퇴직금을, 이직일과 나이·가입기간으로 실업급여 1일 지급액과 총 수급액을 계산합니다.</p>
+        <span class="go">계산기 열기 <span>→</span></span>
+      </a>
+
       <a class="card tool" href="./web-tools/salary-calculator/">
         <span class="tag">계산기 02 · 연봉·월급</span>
         <h3>2026·2027 연봉 실수령액 계산기</h3>
