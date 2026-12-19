@@ -4,15 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#FAF6F0" />
-<title>랜딩 페이지 샘플 &amp; 무료 계산기 | 포트폴리오</title>
-<meta name="description" content="소상공인·1인 브랜드를 위한 랜딩 페이지 시안 두 편과, 직접 만들어 운영하는 무료 계산기(연봉 실수령액·알바 주휴수당·자취 고정비·퇴직금·실업급여)를 모아 둔 포트폴리오입니다." />
+<title>랜딩 페이지 샘플 · 무료 계산기 · 연말 영수증/탑승권 카드 | 포트폴리오</title>
+<meta name="description" content="소상공인·1인 브랜드를 위한 랜딩 페이지 시안 두 편과, 직접 만들어 운영하는 무료 도구(2026 연말 영수증·2027 탑승권 카드 메이커, 연봉 실수령액·알바 주휴수당·자취 고정비·퇴직금·실업급여 계산기)를 모아 둔 포트폴리오입니다." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://jaeyoon409.github.io/Landing-portfolio/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="포트폴리오" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="랜딩 페이지 샘플 &amp; 무료 계산기 | 포트폴리오" />
-<meta property="og:description" content="직접 디자인하고 구현한 랜딩 페이지 샘플 2편과 무료 계산기 3종을 한곳에 모았습니다." />
+<meta property="og:title" content="랜딩 페이지 샘플 · 무료 계산기 · 연말 영수증/탑승권 카드 | 포트폴리오" />
+<meta property="og:description" content="직접 디자인하고 구현한 랜딩 페이지 샘플 2편과 무료 카드 메이커·무료 계산기 3종을 한곳에 모았습니다." />
 <meta property="og:url" content="https://jaeyoon409.github.io/Landing-portfolio/" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -103,6 +103,24 @@
   .tools .sec-sub{font-size:15px;color:var(--ink-soft);margin:0 0 26px;max-width:52ch}
   a.card.tool{background:linear-gradient(180deg,#FFFDFA 0%,#FBF8F2 100%)}
   @media(min-width:860px){.tools .cards{grid-template-columns:repeat(3,1fr)}}
+  .maker-sec{margin-top:clamp(48px,7vw,76px)}
+  .maker-sec h2{font-size:clamp(24px,3.6vw,32px);line-height:1.3;letter-spacing:-.03em;font-weight:700;margin:0 0 10px}
+  .maker-sec .sec-sub{font-size:15px;color:var(--ink-soft);margin:0 0 22px;max-width:58ch;word-break:keep-all}
+  a.card.maker{
+    flex-direction:row;align-items:center;justify-content:space-between;gap:22px;
+    background:linear-gradient(130deg,#2A231C 0%,#3D2F22 100%);
+    color:#F7EEDF;border-color:transparent;padding:30px 30px 28px;
+    box-shadow:0 30px 64px -30px rgba(42,35,28,.65);
+  }
+  a.card.maker:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 40px 80px -34px rgba(42,35,28,.75)}
+  a.card.maker .tag{color:#E7BC93}
+  a.card.maker h2{color:#FBF3E4;font-family:"Instrument Serif","Noto Serif KR",serif;font-weight:600;font-size:clamp(23px,3.4vw,33px);letter-spacing:-.02em}
+  a.card.maker p{color:rgba(247,238,223,.76);max-width:56ch}
+  a.card.maker .go{color:#F7EEDF;padding-top:2px}
+  a.card.maker .mk-arrow{font-size:28px;line-height:1;flex:0 0 auto;opacity:.8;transition:transform .25s ease}
+  a.card.maker:hover .mk-arrow{transform:translateX(6px)}
+  @media (max-width:560px){ a.card.maker{padding:24px 22px 22px;gap:14px} a.card.maker .mk-arrow{display:none} }
+
   footer{
     margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
     font-size:13px;color:var(--muted);
@@ -115,8 +133,8 @@
 <body>
 <main class="wrap">
   <p class="eyebrow">Landing Page Samples &amp; Free Tools</p>
-  <h1>랜딩 페이지 시안 <em>두 편</em>,<br />그리고 무료 계산기</h1>
-  <p class="lead">소상공인과 1인 브랜드를 가정해 직접 디자인하고 구현한 반응형 랜딩 페이지 샘플입니다. 아래에는 직접 만들어 광고 없이 운영하는 무료 계산기도 함께 두었습니다. 각 카드를 누르면 실제 페이지로 이동합니다.</p>
+  <h1>랜딩 페이지 시안 <em>두 편</em>,<br />그리고 무료 도구</h1>
+  <p class="lead">소상공인과 1인 브랜드를 가정해 직접 디자인하고 구현한 반응형 랜딩 페이지 샘플입니다. 아래에는 직접 만들어 광고 없이 운영하는 무료 카드 메이커와 계산기도 함께 두었습니다. 각 카드를 누르면 실제 페이지로 이동합니다.</p>
 
   <div class="cards">
     <a class="card" href="./pilates/">
@@ -133,6 +151,22 @@
       <span class="go">페이지 보기 <span>→</span></span>
     </a>
   </div>
+
+
+  <section class="maker-sec" aria-labelledby="makerTitle">
+    <p class="eyebrow">Free Card Maker · New</p>
+    <h2 id="makerTitle">2026 연말 영수증 · 2027 탑승권 만들기</h2>
+    <p class="sec-sub">로그인 없이 1분. 항목 몇 줄이면 2026년이 감열지 영수증이 되고, 다짐 한 줄이면 2027년행 탑승권이 됩니다. 4가지 에디토리얼 테마, 한국어·English 문구, 1080×1920·1080×1350 PNG 저장.</p>
+    <a class="card maker" href="./web-tools/year-end-ticket/">
+      <span class="mk-body" style="display:flex;flex-direction:column;gap:12px">
+        <span class="tag">Year-End Ticket · Receipt 2026 &amp; Boarding Pass 2027</span>
+        <h2>올해를 영수증으로, 내일을 탑승권으로</h2>
+        <p>2026 연말 결산 영수증과 2027 새해 탑승권을 만드는 감성 공유형 카드 메이커. Warm Paper·Midnight Navy·Sage Linen·Espresso Cream 테마와 스토리 9:16 / 피드 4:5 고해상도 PNG 저장을 지원합니다.</p>
+        <span class="go">카드 만들기 <span>→</span></span>
+      </span>
+      <span class="mk-arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
 
   <section class="tools" aria-labelledby="toolsTitle">
     <p class="eyebrow">Free Tools</p>
